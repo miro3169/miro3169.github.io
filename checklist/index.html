@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Verification Checklist: What to Test Before Launch</title>
+<meta name="description" content="My notes on checking a FaceOnLive KYC setup: documents, liveness, face match, AML screening, and the cases that still need a human reviewer.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="miro3169">
+<link rel="canonical" href="https://miro3169.github.io/checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Identity Verification Checklist: What to Test Before Launch">
+<meta property="og:description" content="My notes on checking a FaceOnLive KYC setup: documents, liveness, face match, AML screening, and the cases that still need a human reviewer.">
+<meta property="og:url" content="https://miro3169.github.io/checklist/">
+<meta property="og:image" content="/assets/og-checklist.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://miro3169.github.io/#site", "name": "FaceOnLive notes", "url": "https://miro3169.github.io/checklist/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Checklist", "item": "/checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I still need manual review?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Glare, cropped photos, very old documents, poor lighting and identical twins can all produce unclear results, so keep a person in the loop for those cases."}}, {"@type": "Question", "name": "Should I test with real customer documents?", "acceptedAnswer": {"@type": "Answer", "text": "Use consenting staff or test volunteers and keep the data handling the same as production. Avoid collecting real customer documents just for testing."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/" aria-current="page">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>A Plain Checklist for Testing FaceOnLive Identity Verification Before Going Live</h1>
+<p class="lead">These are the checks I run through before trusting any remote ID flow with real customers. They cover the selfie, the document, the match between them, and the screening that follows.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=miro3169">Start a test run</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<div class="aside"><strong>Quick check</strong><ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness check is built to reject a photo of a photo and a screen replay</li><li>Manual review stays available for glare, old documents and twins</li></ul></div>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Start with the documents you actually expect</a></li><li><a href="#s1">Liveness and face match need separate tests</a></li><li><a href="#s2">Screening, review and comparing vendors</a></li></ol></nav><h2 id="s0">Start with the documents you actually expect</h2><p>Most problems come from the documents your customers carry, not from the ones in a demo. Write down the countries and document types that make up your real traffic and test those first.</p><p>Old documents, glare and cropped photos are the weak spots. Try each one on purpose and see what the user is told, because a vague error sends people away.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Liveness and face match need separate tests</h2><p>Liveness asks whether a real person is in front of the camera. Face match asks whether that person is the one on the document. Test them apart so you know which one failed.</p><p>Identical twins are a known limit for any face match. Plan for a manual review step rather than hoping the score will separate them.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Screening, review and comparing vendors</h2><p>AML, PEP and sanctions screening should run as part of onboarding, so check what happens when a name returns a possible hit. Decide who reviews it and what the customer sees while they wait.</p><p>If you are also looking at Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix or ID.me, give each the same set of test documents and selfies. Compare supported documents, retry behavior, review options and how each one is integrated.</p></div></section><section class="block"><div class="wrap"><h2>Before you trust a result</h2><ul class="check"><li>List every document type and country you expect, then confirm each is supported.</li><li>Test a clean passport first so you have a baseline result.</li><li>Test a national ID and a driver licence from the same country.</li><li>Test a residence permit, since formats vary a lot.</li><li>Submit an old or worn document and note how it is handled.</li><li>Submit a photo with glare and one that is cropped, and check the retry message.</li><li>Try the selfie in dim light and in strong backlight.</li><li>Hold up a printed photo and a phone screen to confirm liveness rejects both.</li><li>Check that the face match score threshold is set on purpose, not left at a default.</li><li>Run a known test name through AML, PEP and sanctions screening and read the result.</li><li>Send unclear or borderline cases to a person and record how long they wait.</li><li>Run the full flow on web and on mobile with the SDK or API you plan to ship.</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Do I still need manual review?</summary><p>Yes. Glare, cropped photos, very old documents, poor lighting and identical twins can all produce unclear results, so keep a person in the loop for those cases.</p></details><details><summary>Should I test with real customer documents?</summary><p>Use consenting staff or test volunteers and keep the data handling the same as production. Avoid collecting real customer documents just for testing.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by miro3169. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

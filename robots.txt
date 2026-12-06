@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miro3169.github.io/sitemap.xml

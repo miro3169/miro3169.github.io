@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceOnLive Notes: Remote ID Verification and Face Match</title>
+<meta name="description" content="Personal notes on FaceOnLive, an identity verification tool: selfie and ID checks, liveness, face match, AML screening, and where manual review still helps.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="miro3169">
+<link rel="canonical" href="https://miro3169.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="FaceOnLive Notes: Remote ID Verification and Face Match">
+<meta property="og:description" content="Personal notes on FaceOnLive, an identity verification tool: selfie and ID checks, liveness, face match, AML screening, and where manual review still helps.">
+<meta property="og:url" content="https://miro3169.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://miro3169.github.io/#site", "name": "FaceOnLive notes", "url": "https://miro3169.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a face search engine?", "acceptedAnswer": {"@type": "Answer", "text": "No. It matches a selfie to the portrait on an ID document for verification. It does not look for a person across a public set of images."}}, {"@type": "Question", "name": "Does it replace manual review?", "acceptedAnswer": {"@type": "Answer", "text": "Not completely. Old documents, glare, bad lighting and identical twins can all cause trouble, so I would keep a human step for unclear cases."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "Personal notes on FaceOnLive, an identity verification tool: selfie and ID checks, liveness, face match, AML screening, and where manual review still helps.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>My working notes on checking a selfie against an ID</h1>
+<p class="lead">Most onboarding problems come down to one question: is the person holding the phone the person on the document? These are my notes on how FaceOnLive handles that, what it covers, and where I would still want a human to look.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=miro3169">Read the full notes</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<div class="aside"><strong>Quick check</strong><ul class="trust"><li>Covers passport, national ID, driver licence and residence permit</li><li>Liveness check built to reject photos of photos and screen replays</li><li>Offered as an API or SDK for web and mobile apps</li></ul></div>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">What it actually does</h2><p>The user sends a selfie and a photo of an ID document. FaceOnLive reads the document, checks it, and compares the face on it with the selfie.</p><p>It is a face match between two images, not a search through a database of strangers. I keep that straight because the phrase face search suggests something different.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Documents it accepts</h2><p>The list is passports, national ID cards, driver licences and residence permits. That covers what most KYC flows ask for.</p><p>I would still check the exact countries and document versions you care about before committing. A list of types is not the same as coverage of every issuing country.</p><ul><li>Passport</li><li>National ID</li><li>Driver licence</li><li>Residence permit</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s2">Liveness and face match</h2><p>Liveness is there so a printed photo or a video played on another screen does not pass as a real person. Face match then compares the live selfie with the portrait on the document.</p><p>The two checks do different jobs. One asks whether a real person is present, and the other asks whether that person matches the ID.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">AML and sanctions screening</h2><p>Screening against PEP and sanctions lists is part of the onboarding flow, so it does not need a separate step. For fintech, crypto and similar businesses, that saves some glue work.</p><p>I would want to know how matches are reviewed. A screening hit still needs a person to decide what it means.</p></div></section><section class="block"><div class="wrap"><h2 id="s4">Where it struggles and what I would compare</h2><p>The weak spots are the ones you would expect: very old documents, glare, cropped photos, poor lighting, and identical twins. That is why I would keep manual review in the process rather than trust an automatic result every time.</p><p>People often compare it with Onfido, Jumio, Sumsub, Veriff, Persona and Au10tix. I have not tested them side by side, so I will not rank them. If I did, I would run the same set of awkward documents and bad-light selfies through each.</p><ul><li>Test with worn or old documents</li><li>Test with glare and partial crops</li><li>Test in dim light</li><li>Decide in advance who handles borderline cases</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Is this a face search engine?</summary><p>No. It matches a selfie to the portrait on an ID document for verification. It does not look for a person across a public set of images.</p></details><details><summary>Does it replace manual review?</summary><p>Not completely. Old documents, glare, bad lighting and identical twins can all cause trouble, so I would keep a human step for unclear cases.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by miro3169. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
